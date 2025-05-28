@@ -5,4 +5,10 @@
 
 ## 웹 흐름도
 
+### 계정 관련 기능
+
 <img src="https://github.com/user-attachments/assets/103451ee-018d-4e57-b54d-119bfd17cdb1" width="650" height="400"/>
+
+### 게시물 관련 기능
+
+...
