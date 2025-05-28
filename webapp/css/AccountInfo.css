@@ -1,0 +1,185 @@
+@charset "UTF-8";
+
+body{
+	background-color:#ccfffc;
+}
+
+
+
+/* 프로필 컨테이너 */
+.profile_container{
+	display:flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+
+	min-height: 100vh;
+	padding:20px;
+}
+
+
+
+/* 프로필 사진 영역 */
+.profile_area{
+	display:flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	
+	width: 1000px;
+	height: auto;
+	position: relative;
+}
+.profile_img{
+	width:170px;
+	height:170px;
+	border: 4px solid;
+	border-radius:50%;
+	margin:0px;
+	background-color:white;
+	z-index: 1;
+}
+.profile_area_border{
+	position: absolute;
+	top: 50%;
+	width:1000px;
+	height:90px;
+	
+	background-color:white;
+
+	border-style: solid;
+	border-width: 3px 3px 0px 3px;
+	border-radius: 50% 50% 0% 0%;
+	border-color:#00a79e;
+}
+
+
+
+/* 유저 정보 영역 */
+.info_area{
+	display:flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: flex-start;
+	
+	background-color:white;
+	
+	border-style: solid;
+	border-width: 0px 3px 3px 3px;
+	border-radius: 0% 0% 10% 10%;
+	border-color:#00a79e;
+	
+	width: 1000px;
+	height:700px;	
+}
+.nickname{
+	font-size: 40px;
+	text-decoration: none;
+	font-weight: bold;
+	color:black;
+	
+	margin: 0px;
+	padding:0px;
+}
+.email{
+	margin: 0px;
+	padding:0px;
+	color:#9494b8;
+}
+.account_intro{
+	white-space: pre-wrap;
+	padding:20px;
+	margin:50px;
+	width:600px;
+	height:300px;
+
+	border: 2px solid #00fff2;
+	border-radius:10px;
+	
+	background: white;
+	font-size:16px;
+	font-family: Arial, Helvetica, sans-serif;
+}
+
+
+
+/* 버튼 영역 */
+.button_area{
+	display:flex;
+	flex-direction: row;
+	align-items: flex-end;
+	justify-content: flex-end;
+
+	width: 680px;
+}
+
+/* 버튼 스타일 */
+.round_button{
+	padding:10px 30px;
+	margin:5px;
+	
+	border-style:solid;
+	border-width:1px;
+	border-radius: 40px;
+	transform: translateZ(0);
+	
+	box-shadow: 2px 2px 10px -5px rgba(0, 0, 0, 0.2);
+	
+	text-decoration: none;
+	font-weight: bold;
+}
+
+.edit_button{
+	background-color:white;
+	border-color:#dee2e6;
+	color:black;
+}
+.edit_button:hover{
+	background-color:#dee2e6;
+}
+.edit_button:active{
+	background-color:#c5ccd3;
+	border-color:#c5ccd3;
+}
+
+.delete_button{
+	padding:12px 30px;
+	font-size:15px;
+	background-color:#ff3333;
+	border-color:#ff8080;
+	color:white;
+}
+.delete_button:hover{
+	background-color:#ff1a1a;
+}
+.delete_button:active{
+	background-color:#cc0000;
+}
+
+
+/* 계정이 존재하지 않을 때 */
+.noAccount{
+	display:flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+	
+	width:600px;
+	height:400px;
+	background-color:white;
+
+	border: 2px solid #00a79e;
+	border-radius: 10px;
+}
+.noAccount p{
+	font-size: 20px;
+}
+
+
+/* 돌아가기 링크 */
+.turnback_link{
+	margin: 0px;
+	padding:0px;
+	text-decoration:none;
+	color:#00a79e;
+}

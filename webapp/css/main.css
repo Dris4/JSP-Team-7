@@ -1,0 +1,109 @@
+@charset "UTF-8";
+
+body{
+	font-family: 'Noto Sans KR', sans-serif;
+}
+
+
+
+/* 검색바 */
+.search_area{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  
+  padding:10px;
+  height: 100px;
+  font-size:0px;
+}
+
+.search_bar{
+	border-style: solid;
+	border-width: 2px;
+	border-radius: 20px;
+	border-color:#00a79e;
+	transform: translateZ(0);
+}
+
+.search_input{
+	border: 0px solid;
+	border-radius: 20px 0px 0px 20px;
+	padding:10px 50px;
+
+	font-size:20px;
+	line-height: 1;
+}
+.search_input:focus{
+	outline:none;
+}
+
+.search_submit{
+	color:black;
+	background-color:white;
+	border: 0px solid;
+	border-radius: 0px 20px 20px 0px;
+	padding:7px 10px 13px 10px;
+	cursor: pointer;
+
+	font-size:30px;
+	line-height: 1;
+}
+.search_submit:hover{
+	color:#00a79e;
+}
+
+
+
+/* 게시물 목록 */
+.content_body{
+	border: 1px solid #00a79e;
+	border-radius: 10px;
+	margin:0px 180px;
+	overflow: hidden;
+}
+
+.blank_bar{
+	height:50px;
+}
+
+.content_bar{
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  justify-content: normal;
+  align-items: center;
+  align-content: normal;
+  
+  height:50px;
+  
+  border: 1px solid #dee2e6;
+}
+.content_bar p,
+.content_bar a {
+  display: block;
+  flex-grow: 0;
+  flex-shrink: 1;
+  flex-basis: auto;
+  align-self: auto;
+  order: 0;
+  padding:5px;
+}
+.content_bar a{
+	color:black;
+	text-decoration:none;
+}
+.content_bar a:visited{
+	color:#00a79e;
+}
+.to_right{
+	margin-left: auto;
+}
+
+/* 게시물 제목 */
+.truncate-text {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
