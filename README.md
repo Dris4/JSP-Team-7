@@ -2,20 +2,15 @@
 한경대학교 웹프로그래밍 7조:<br>
 이건우(2022810047), 정성수(20228100XX)
 
-## 웹 흐름도
+# 웹 프로그램 흐름도
 
-### 계정 관련 기능
+## 1. 계정 관련 기능
 
+### 1.1. 전체
 <img src="https://github.com/user-attachments/assets/103451ee-018d-4e57-b54d-119bfd17cdb1" width="650" height="400"/>
 
-### ??? 관련 기능
 
-...
-
-
-## 계정 관련 기능
-
-### 로그인
+### 1.2. 로그인
 ![로그인 과정 흐름도](https://github.com/user-attachments/assets/fdf8a430-35e5-4bc5-aebd-9b7de5d66af6)
 
 1. main.jsp에서 login 버튼 클릭하여 login.jsp로 이동
@@ -25,14 +20,14 @@
     * 아이디가 존재하지 않거나 비밀번호가 불일치하면 login.jsp로 리다이렉트
 
 
-### 로그아웃
+### 1.3. 로그아웃
 ![로그아웃 흐름도](https://github.com/user-attachments/assets/35a0d8a8-f814-4b59-bc69-bf9219d186a0)
 
 1. main.jsp에서 헤더 내의 프로필 사진을 클릭 후 로그아웃 버튼을 눌러 logout.jsp로 이동
 2. logout.jsp에서 로그인 세션을 만료시킨 후 main.jsp로 리다이렉트
 
 
-### 회원가입
+### 1.4. 회원가입
 ![회원가입 흐름도](https://github.com/user-attachments/assets/09dd0fab-e418-4990-ac08-c2ad670c7b06)
 
 1. main.jsp에서 signUp 버튼 클릭하여 signUp.jsp로 이동
@@ -42,7 +37,7 @@
    * 회원가입 폼에서 입력한 아이디와 일치하는 아이디가 이미 존재하면 makeAccount.jsp로 리다이렉트
 
 
-### 계정수정
+### 1.5. 계정수정
 ![계정 수정 흐름도2](https://github.com/user-attachments/assets/3cf7b5da-7d50-4b95-b075-eb4d3abb3170)
 
 1. main.jsp에서 헤더 내의 프로필 사진을 클릭 후 내 정보 버튼을 눌러 AccountInfo.jsp로 이동
@@ -52,8 +47,14 @@
    * 만약 수정에 실패하면 editAccount.jsp로 리다이렉트
 
 
-### 회원탈퇴
+### 1.6. 회원탈퇴
 ![회원탈퇴 흐름도](https://github.com/user-attachments/assets/2494bbe1-3b2b-4186-a719-e19d13f12e2b)
 
 1. AccountInfo.jsp에서 삭제하기 버튼을 눌러 deleteAccount.jsp로 이동
 2. deleteAccount.jsp에서 계정 정보를 삭제하고 로그인 세션을 만료시킨 후 main.jsp로 리다이렉트
+
+
+
+## 2. ??? 관련 기능
+
+...
