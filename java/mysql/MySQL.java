@@ -3,8 +3,8 @@ package mysql;
 import java.lang.Exception;
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.Statement;
 import java.sql.ResultSet;
+import java.sql.PreparedStatement;
 
 public class MySQL{
 	//MySQL에 연결하는 메소드
@@ -23,19 +23,19 @@ public class MySQL{
 			return null;
 		}
 	}
-
+	
 	
 		
 	//MySQL에서 계정정보를 가져올때
 	public String getData(String ID, String column) {
 		Connection conn = getConnection();
 		if(conn == null || ID == null || column == null) { return null; }
-		ResultSet rs = null;
 		try {
-			Statement sm = conn.createStatement();
-			String query = "SELECT * FROM account_data WHERE user_ID =" + "\"" + ID + "\"";
-			rs = sm.executeQuery(query);
+			String query = "SELECT * FROM account_data WHERE user_ID = ?";
+			PreparedStatement sm = conn.prepareStatement(query);
+			sm.setString(1, ID);
 			
+			ResultSet rs = sm.executeQuery();
 			rs.next();
 			return rs.getString(column);
 		}
@@ -49,21 +49,13 @@ public class MySQL{
 	public int addData(String[] data) {
 		Connection conn = getConnection();
 		if(conn == null || data.length != 6 ) { return 0; }
-		
-		String picture = "\"" + data[5] + "\" ";
-		if(data[5] == null) { picture = "NULL "; }
-			
 		try {
-			Statement sm = conn.createStatement();
-			String query = "INSERT INTO account_data VALUES("+  
-					"\"" + data[0] + "\"," + //user_ID
-					"\"" + data[1] + "\"," + //user_PW
-					"\"" + data[2] + "\"," + //user_email
-					"\"" + data[3] + "\"," + //user_name
-					"\"" + data[4] + "\"," + //user_intro
-					picture  + //user_picture
-					")";
-			return sm.executeUpdate(query);
+			String query = "INSERT INTO account_data VALUES(?, ?, ?, ?, ?, ?)";
+			PreparedStatement sm = conn.prepareStatement(query);
+			for(int i = 0; i<6; i++){
+				sm.setString(i+1, data[i]);
+			}
+			return sm.executeUpdate();
 		}
 		catch(Exception e){
 			System.out.println(e);
@@ -75,20 +67,20 @@ public class MySQL{
 	public int updateData(String[] data) {
 		Connection conn = getConnection();
 		if(conn == null || data.length != 6 ) { return 0; }
-		
-		String picture = "user_picture =  \""+ data[5] + "\" ";
-		if(data[5] == null) { picture = "user_picture = NULL "; }
-		
 		try {
-			Statement sm = conn.createStatement();
 			String query = "UPDATE account_data SET "+  
-					"user_PW =       \""+ data[1] + "\", " +
-					"user_email =    \""+ data[2] + "\", " +
-					"user_name =     \""+ data[3] + "\", " +
-					"user_intro =    \""+ data[4] + "\", " +
-					picture +
-					"WHERE user_ID = \""+ data[0] + "\"";
-			return sm.executeUpdate(query);
+					"user_PW = 		 ?,"+
+					"user_email = 	 ?,"+
+					"user_name = 	 ?,"+
+					"user_intro = 	 ?,"+
+					"user_picture =  ?" +
+					"WHERE user_ID = ?";
+			PreparedStatement sm = conn.prepareStatement(query);
+			for(int i = 1; i<6; i++){
+				sm.setString(i, data[i]);
+			}
+			sm.setString(6, data[0]);
+			return sm.executeUpdate();
 		}
 		catch(Exception e){
 			System.out.println(e);
@@ -101,9 +93,10 @@ public class MySQL{
 		Connection conn = getConnection();
 		if(conn == null || ID == null) { return 0; }
 		try {
-			Statement sm = conn.createStatement();
-			String query = "DELETE FROM account_data WHERE user_ID =" + "\"" + ID + "\"";
-			return sm.executeUpdate(query);
+			String query = "DELETE FROM account_data WHERE user_ID = ?";
+			PreparedStatement sm = conn.prepareStatement(query);
+			sm.setString(1, ID);
+			return sm.executeUpdate();
 		}
 		catch(Exception e){
 			System.out.println(e);
@@ -116,9 +109,10 @@ public class MySQL{
 		Connection conn = getConnection();
 		if(conn == null || ID == null) { return false; }
 		try {
-			Statement sm = conn.createStatement();
-			String query = "SELECT COUNT(*) FROM account_data WHERE user_ID =" + "\"" + ID + "\"";
-			ResultSet rs =  sm.executeQuery(query);
+			String query = "SELECT COUNT(*) FROM account_data WHERE user_ID = ?";
+			PreparedStatement sm = conn.prepareStatement(query);
+			sm.setString(1, ID);
+			ResultSet rs =  sm.executeQuery();
 			
 			rs.next();
 			int result = rs.getInt(1);
