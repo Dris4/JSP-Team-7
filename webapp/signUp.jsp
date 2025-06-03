@@ -53,7 +53,7 @@
 	</form>
 
 	<div></div>
-	
+
 	<a href="login.jsp" class="signup_link">로그인하기</a>
 </div>
 
@@ -68,33 +68,38 @@ function isAvilable(){
 	let name = document.signUp.Name;
 	let email = document.signUp.Email;
 	
+	//정규식
 	let check_ID = /^[-a-zA-Z0-9_.]{3,20}$/;
 	let check_PW = /^[a-zA-Z0-9!@#$%^&*()_=+\[{\]}\\\|;:\'\",<\.>/?~`-]{4,}$/;
 	let check_name = /^[^\ ]{3,}$/;
 	let check_email = /^[-a-zA-Z0-9._%+!]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 	
+	
+	//아이디
 	if(ID.value.length == 0){
 		alert("아이디를 입력하지 않았습니다.");
 		ID.focus();
 		return false;
 	}
 	else if(!check_ID.test(ID.value)){
-		alert("아이디를 다시 입력해주세요.");
+		alert("적절한 아이디가 아닙니다.");
 		ID.focus();
 		return false;
 	}
+	//비밀번호
 	else if(PW.value.length == 0){
-		alert("패스워드를 입력하지 않았습니다.");
+		alert("비밀번호를 입력하지 않았습니다.");
 		PW.focus();
 		return false;
 	}
 	else if(!check_PW.test(PW.value)){
-		alert("패스워드를 다시 입력해주세요.");
+		alert("적절한 비밀번호가 아닙니다.");
 		PW.focus();
 		return false;
 	}
+	//비밀번호 확인
 	else if(PW_re.value.length == 0){
-		alert("패스워드를 재확인 해주세요.");
+		alert("비밀번호를 재확인 해주세요.");
 		PW_re.focus();
 		return false;
 	}
@@ -103,16 +108,18 @@ function isAvilable(){
 		PW_re.focus();
 		return false;
 	}
+	//닉네임
 	else if(name.value.length == 0){
 		alert("닉네임을 입력하지 않았습니다.");
 		name.focus();
 		return false;
 	}
 	else if(!check_name.test(name.value)){
-		alert("닉네임을 다시 입력해주세요.");
+		alert("적절한 닉네임이 아닙니다.");
 		name.focus();
 		return false;
 	}
+	//이메일
 	else if(email.value.length == 0){
 		alert("이메일을 입력하지 않았습니다.");
 		email.focus();
@@ -123,6 +130,7 @@ function isAvilable(){
 		email.focus();
 		return false;
 	}
+	//통과
 	else {
 		return true;
 	}

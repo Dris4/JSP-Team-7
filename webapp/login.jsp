@@ -37,12 +37,12 @@ function isAvilable(){
 	let PW = document.login.PW;
 	
 	if(ID.value.length == 0){
-		alert("아이디를 입력하지 않았습니다.");
+		document.getElementById("login").innerHTML = "아이디를 입력해주세요.";
 		ID.focus();
 		return false;
 	}
 	else if(PW.value.length == 0){
-		alert("패스워드를 입력하지 않았습니다.");
+		document.getElementById("login").innerHTML = "비밀번호를 입력해주세요.";
 		PW.focus();
 		return false;
 	}
@@ -67,6 +67,7 @@ function isAvilable(){
 		<div>
 			<input type="password" name="PW" class="login_input" placeholder="비밀번호">
 		</div>
+		<p id="login" style="text-align:center; color:red;"></p>
 		<div>
 			<input type="submit" value="login" class="round_button login_button">
 		</div>
