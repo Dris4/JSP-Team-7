@@ -104,7 +104,7 @@ function isAvilable(){
 		return false;
 	}
 	else if(PW.value != PW_re.value){
-		alert("비밀번호가 일지차지 않습니다.");
+		alert("비밀번호가 일치하지 않습니다.");
 		PW_re.focus();
 		return false;
 	}

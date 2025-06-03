@@ -55,31 +55,36 @@ function isAvilable(){
 	let name = document.signUp.Name;
 	let email = document.signUp.Email;
 	
+	//비밀번호
 	if(PW.value.length == 0){
-		alert("패스워드를 입력하지 않았습니다.");
+		alert("비밀번호를 입력하지 않았습니다.");
 		PW.focus();
 		return false;
 	}
+	//비밀번호 확인
 	else if(PW_re.value.length == 0){
-		alert("패스워드를 재확인 해주세요.");
+		alert("비밀번호를 재확인 해주세요.");
 		PW_re.focus();
 		return false;
 	}
 	else if(PW.value != PW_re.value){
-		alert("비밀번호가 일지차지 않습니다.");
+		alert("비밀번호가 일치하지 않습니다.");
 		PW_re.focus();
 		return false;
 	}
+	//닉네임
 	else if(name.value.length == 0){
 		alert("닉네임을 입력하지 않았습니다.");
 		name.focus();
 		return false;
 	}
+	//이메일
 	else if(email.value.length == 0){
 		alert("이메일을 입력하지 않았습니다.");
 		email.focus();
 		return false;
 	}
+	//통과
 	else return true;
 }
 </script>
