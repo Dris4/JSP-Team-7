@@ -18,30 +18,42 @@
 ### 로그인
 ![로그인 과정 흐름도](https://github.com/user-attachments/assets/fdf8a430-35e5-4bc5-aebd-9b7de5d66af6)
 
-1) main.jsp에서 login 버튼 클릭하여 login.jsp로 이동
-2) login.jsp에서 로그인 폼 작성 후 login 버튼 클릭하여 checkAccount.jsp로 제출
-3) checkAccount.jsp에서 로그인 정보 확인 후 로그인 성공 여부 결정
-    * 아이디가 존재하고 비밀번호가 일치하면 세션 생성 후 main.jsp로 리다이렉트
+1. main.jsp에서 login 버튼 클릭하여 login.jsp로 이동
+2. login.jsp에서 로그인 폼 작성 후 login 버튼 클릭하여 checkAccount.jsp로 제출
+3. checkAccount.jsp에서 로그인 정보 확인 후 로그인 성공여부 결정
+    * 아이디가 존재하고 비밀번호가 일치하면 로그인 세션 생성 후 main.jsp로 리다이렉트
     * 아이디가 존재하지 않거나 비밀번호가 불일치하면 login.jsp로 리다이렉트
-
 
 
 ### 로그아웃
 ![로그아웃 흐름도](https://github.com/user-attachments/assets/35a0d8a8-f814-4b59-bc69-bf9219d186a0)
 
+1. main.jsp에서 헤더 내의 프로필 사진을 클릭 후 로그아웃 버튼을 눌러 logout.jsp로 이동
+2. logout.jsp에서 로그인 세션을 만료시킨 후 main.jsp로 리다이렉트
 
 
 ### 회원가입
 ![회원가입 흐름도](https://github.com/user-attachments/assets/09dd0fab-e418-4990-ac08-c2ad670c7b06)
 
+1. main.jsp에서 signUp 버튼 클릭하여 signUp.jsp로 이동
+2. signUp.jsp에서 회원가입 폼 작성 후 signUp 버튼을 클릭하여 makeAccount.jsp로 제출
+3. makeAccount.jsp에서 회원가입 정보 확인 후 회원가입 성공여부 결정
+   * 회원가입 폼에서 입력한 아이디와 일치하는 아이디가 존재하지 않으면 DB에 저장 후 main.jsp로 리다이렉트
+   * 회원가입 폼에서 입력한 아이디와 일치하는 아이디가 이미 존재하면 makeAccount.jsp로 리다이렉트
 
 
 ### 계정수정
 ![계정 수정 흐름도2](https://github.com/user-attachments/assets/3cf7b5da-7d50-4b95-b075-eb4d3abb3170)
 
+1. main.jsp에서 헤더 내의 프로필 사진을 클릭 후 내 정보 버튼을 눌러 AccountInfo.jsp로 이동
+2. AccountInfo.jsp에서 수정하기 버튼을 눌러 editAccount.jsp로 이동
+3. editAccount.jsp에서 계정정보 수정 폼 작성 후 저장 버튼을 눌러 changeAccount.jsp로 제출
+4. changeAccount.jsp에서 계정정보 수정 이후 AccountInfo.jsp로 리다이렉트
+   * 만약 수정에 실패하면 editAccount.jsp로 리다이렉트
 
 
 ### 회원탈퇴
 ![회원탈퇴 흐름도](https://github.com/user-attachments/assets/2494bbe1-3b2b-4186-a719-e19d13f12e2b)
 
-
+1. AccountInfo.jsp에서 삭제하기 버튼을 눌러 deleteAccount.jsp로 이동
+2. deleteAccount.jsp에서 계정 정보를 삭제하고 로그인 세션을 만료시킨 후 main.jsp로 리다이렉트
