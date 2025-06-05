@@ -8,5 +8,5 @@
 }
 </style>
 <div class="project_footer">
-	<p>Developed by 7조: 이건우(2022810047), 정성수(20228100XX)</p>
+	<p>Developed by 7조: 이건우(2022810047), 정성수(2022810065)</p>
 </div>
