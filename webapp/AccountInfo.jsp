@@ -107,7 +107,7 @@
 //계정 삭제 의사 재확인
 function askConfirmed() {
     const cf = confirm("정말로 계정을 삭제하시겠습니까?");
-    if (cf) { window.location.href = "delectAccount.jsp"; } 
+    if (cf) { window.location.href = "deleteAccount.jsp"; } 
 }
 </script>
 
