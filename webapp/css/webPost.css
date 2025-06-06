@@ -1,0 +1,51 @@
+@charset "UTF-8";
+
+body{
+	font-family: 'Noto Sans KR', sans-serif;
+	padding-top: 80px;
+}
+
+
+
+/* 게시물 컨테이너 */
+.post_body{
+	border: solid #f0f2f4;
+	border-width: 0px 1px;
+	margin:0px 180px;
+	overflow: hidden;
+
+}
+/* 게시물 제목 */
+.post_title{
+	margin:18px 60px;
+	font-size:30px;
+}
+/* 게시물 버튼 */
+.post_button{
+	display: flex;
+	flex-direction: row;
+	flex-wrap: nowrap;
+	justify-content: normal;
+	align-items: stretch;
+	align-content: normal;
+	margin:10px;	
+}
+.post_button p{
+	padding:0px 5px;
+	margin:0px;
+	color: #b6c0c8;
+}
+.post_button a{
+	padding:0px 5px;
+	text-decoration: none;
+	color: #b6c0c8;
+}
+.post_button a:hover{
+	color: black;
+}
+/* 게시물 내용 */
+.post_content{
+	margin: 30px 50px;
+	min-height:630px;
+	font-size:14px;
+}
