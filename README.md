@@ -63,14 +63,34 @@
 
 
 ### 2.2 게시물 조회
+![조회 흐름도](https://github.com/user-attachments/assets/48e36eea-5196-4272-a529-a3bea50c82c5)
+
+1. main.jsp에서 게시물의 제목 클릭하여 webPost.jsp로 이동
+2. webPost.jsp에서 get 파라미터인 postID를 받아 DB에서 게시물 내용 가져오기
 
 
 ### 2.3 게시물 작성
+![작성 흐름도](https://github.com/user-attachments/assets/642a5dd4-abab-45a2-a800-32aab5b37fa9)
+
+1. 헤더 내의 프로필 사진을 클릭 후 글 쓰기 버튼을 눌러 writePost.jsp로 이동
+2. writePost.jsp에서 게시물 폼 작성하고 저장 버튼을 눌러 makePost.jsp로 이동
+3. makePost.jsp에서 게시물 정보 확인 후 게시물 작성 성공여부 결정
+   * 오류가 발생하지 않으면 DB에 게시물 정보 저장 후 webPost.jsp에 해당 게시물의 get 파라미터 postID를 전송하며 리다이렉드
+   * 오류가 발생하면 writePost.jsp로 리다이렉트
 
 
 ### 2.4 게시물 수정
+![수정 흐름도](https://github.com/user-attachments/assets/0b1e9fdc-c6a9-4f84-a7d2-4a9070e5c6bd)
+
+1. writePost.jsp에서 수정 버튼 클릭하여 editPost.jsp로 이동
+2. editPost.jsp에서 게시물 정보 수정하고 수정 버튼을 눌러 changePost.jsp로 이동
+3. changePost.jsp에서 게시물 수정 정보 확인 후 수정 성공여부 결정
+   * 오류가 발생하지 않으면 DB 내의 게시물 정보 수정 후 webPost.jsp에 해당 게시물의 get 파라미터 postID를 전송하며 리다이렉드
+   * 오류가 발생하면 editPost.jsp로 리다이렉트
 
 
 ### 2.5 게시물 삭제
+![삭제 흐름도](https://github.com/user-attachments/assets/bf1adaca-be31-4846-93ef-78885463bfa2)
 
-
+1. writePost.jsp에서 삭제 버튼 클릭하여 deletePost.jsp로 이동
+2. deletePost.jsp에서 게시물 정보를 삭제하고 main.jsp로 리다이렉트
