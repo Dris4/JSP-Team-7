@@ -58,45 +58,46 @@
 
 
 <!-- 검색바 -->
-<div class="search_area">
-	<form name="search" class="search_bar" method="get" action="#">
-		<input type="text" name="q" class="search_input">
-		<input type="submit" value="⌕" class="search_submit">
-	</form>
-</div>
+<!-- <div class="search_area"> -->
+<!-- 	<form name="search" class="search_bar" method="get" action="#"> -->
+<!-- 		<input type="text" name="q" class="search_input"> -->
+<!-- 		<input type="submit" value="⌕" class="search_submit"> -->
+<!-- 	</form> -->
+<!-- </div> -->
 
+<br><br>
 
-
-<!-- 게시물 목록(임시) -->
+<!-- 게시물 목록 -->
 <div class="content_body">
 <% 
-	for(int i=0; i<30; i++){
+	for(int num = 1; num<10; num++){
+		String post_title = DB.getPoster(num, "post_title");
+		if(post_title != null){
+			String post_userID = DB.getPoster(num, "post_userID");
+		  	String post_content = DB.getPoster(num, "post_content");
+		  	String post_date = DB.getPoster(num, "post_date");
+		  	String post_views = DB.getPoster(num, "post_views");
+		  	String post_username = DB.getData(post_userID, "user_name");
+		  	if(post_username == null) { post_username = "탈퇴한 이용자"; }
 %>
 	<div class="content_bar">
-		<p style="color:#a8b3bd;">#<%= i %></p>
+		<p style="color:#a8b3bd;">#<%= num %></p>
 		
-		<a href="#" class="truncate-text">this is title</a>
+		<a href="webPost.jsp?postID=<%= num %>" class="truncate-text"><%= post_title %></a>
 		
-		<a href="#" style="margin-left: auto;">name</a>
+		<a href="AccountInfo.jsp?userID=<%= post_userID %>" style="margin-left: auto;"><%= post_username %></a>
 		
 		<p style="color:#a8b3bd;">|</p>
-		<p> 👁️ 00 </p>
+		<p> 👁️ <%= post_views %> </p>
 		<p style="color:#a8b3bd;">|</p>
-		<p> ❤️ 00 </p>
-		<p style="color:#a8b3bd;">|</p>
-		<p>0000.00.00</p>
+		<p><%= post_date %></p>
 	</div>
 <% 
+		}
 	}
 %>
-
-	<div class="blank_bar"></div>
-	<div class="blank_bar"></div>
 </div>
-
 <br>
-
-
 
 <!-- 풋터 -->
 <jsp:include page="WEB-INF/footer.jsp"/>
