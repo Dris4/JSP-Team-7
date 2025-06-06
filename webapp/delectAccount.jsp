@@ -11,6 +11,13 @@
 		return;
 	}
 
+	//어드민 계정일 때
+	if(ID.equals("Admin")){
+		session.setAttribute("message_AccountInfo", "어드민 계정은 삭제할 수 없습니다.");
+		response.sendRedirect("AccountInfo.jsp?userID=" + ID);
+		return;
+	}
+
 	//계정 삭제하기
 	MySQL DB = new MySQL();
 	int result = DB.deleteData(ID);
