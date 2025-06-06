@@ -7,7 +7,7 @@
 ## 1. 계정 관련 기능
 
 ### 1.1. 전체
-<img src="https://github.com/user-attachments/assets/103451ee-018d-4e57-b54d-119bfd17cdb1" width="650" height="400"/>
+<img src="https://github.com/user-attachments/assets/12c1e034-951a-4f2c-8c08-4591094f04b5" width="700" height="400"/>
 
 
 ### 1.2. 로그인
@@ -21,7 +21,7 @@
 
 
 ### 1.3. 로그아웃
-![로그아웃 흐름도](https://github.com/user-attachments/assets/35a0d8a8-f814-4b59-bc69-bf9219d186a0)
+![로그아웃 흐름도](https://github.com/user-attachments/assets/0f0ec3f8-d8cb-4d10-9980-707c255e4ca4)
 
 1. main.jsp에서 헤더 내의 프로필 사진을 클릭 후 로그아웃 버튼을 눌러 logout.jsp로 이동
 2. logout.jsp에서 로그인 세션을 만료시킨 후 main.jsp로 리다이렉트
@@ -38,7 +38,8 @@
 
 
 ### 1.5. 계정수정
-![계정 수정 흐름도2](https://github.com/user-attachments/assets/3cf7b5da-7d50-4b95-b075-eb4d3abb3170)
+![계정수정 흐름도](https://github.com/user-attachments/assets/2b56117a-40e5-49e0-8085-52d31955b8b1)
+
 
 1. main.jsp에서 헤더 내의 프로필 사진을 클릭 후 내 정보 버튼을 눌러 AccountInfo.jsp로 이동
 2. AccountInfo.jsp에서 수정하기 버튼을 눌러 editAccount.jsp로 이동
@@ -55,6 +56,21 @@
 
 
 
-## 2. ??? 관련 기능
+## 2. 게시물 관련 기능
 
-...
+### 2.1. 전체
+<img src="https://github.com/user-attachments/assets/d25dd0f3-fd80-4424-998a-f875efabcf27" width="700" height="400"/>
+
+
+### 2.2 게시물 조회
+
+
+### 2.3 게시물 작성
+
+
+### 2.4 게시물 수정
+
+
+### 2.5 게시물 삭제
+
+
