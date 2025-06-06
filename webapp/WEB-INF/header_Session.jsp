@@ -31,8 +31,8 @@
 
 <ul id="Usermenu" class="ProjectHeader_user_menu">
     <li><a href="AccountInfo.jsp?userID=<%= ID %>">내 정보</a></li>
-    <li><a href="#">내 글</a></li>
-    <li><a href="#">글 쓰기</a></li>
+<!--     <li><a href="#">내 글</a></li> -->
+    <li><a href="writePost.jsp">글 쓰기</a></li>
     <li><a href="logout.jsp">로그아웃</a></li>
 </ul>
 
