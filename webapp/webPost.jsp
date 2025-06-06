@@ -7,7 +7,7 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<title>this is title - HKNU cafe</title>
+<title>HKNU cafe - webPost</title>
 
 	<link href="css/header.css" rel="stylesheet" type="text/css">
 	<link href="css/webPost.css" rel="stylesheet" type="text/css">
