@@ -70,7 +70,8 @@
 <!-- 게시물 목록 -->
 <div class="content_body">
 <% 
-	for(int num = 1; num<10; num++){
+	int num = 1;
+	while(true){
 		String post_title = DB.getPoster(num, "post_title");
 		if(post_title != null){
 			String post_userID = DB.getPoster(num, "post_userID");
@@ -94,6 +95,9 @@
 	</div>
 <% 
 		}
+
+		if(DB.getPoster(num+1, "post_title") == null){ break; }
+		num++;
 	}
 %>
 </div>
